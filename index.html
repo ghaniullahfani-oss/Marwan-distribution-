@@ -136,18 +136,30 @@ td{padding:7px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
   <div class="ni" onclick="go('set',this)"><span class="nic">⚙️</span>Settings</div>
 </div>
 
+
 <script>
+const GOOGLE_SHEET_URL = "";
+  
+
 let db=JSON.parse(localStorage.getItem('adiyan_erp'))||{set:{t:'Adiyan Distribution Management System',s:'Pro: Ghani Ullah • 0305-8621578 | 0334-9213095'},stk:[],inv:[],exp:[],rec:[]};
 let cart=[];
 const $=id=>document.getElementById(id);
-function sv(){localStorage.setItem('adiyan_erp',JSON.stringify(db));rnd();}
+
+function syncCloud(){
+  if(!navigator.onLine || GOOGLE_SHEET_URL.includes("PASTE_YOUR")) return;
+  fetch(GOOGLE_SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(db)})
+  .then(()=>{document.querySelector('.bdg').innerText="● Cloud Synced";})
+  .catch(()=>{document.querySelector('.bdg').innerText="● Offline";});
+}
+
+function sv(){localStorage.setItem('adiyan_erp',JSON.stringify(db));rnd();syncCloud();}
 function go(id,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));$('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));el.classList.add('act');}}
 function addStk(){
   let c=$('stComp').value.trim(),n=$('stName').value.trim(),b=+$('stBuy').value||0,s=+$('stSell').value||0,q=parseInt($('stQty').value)||0;
   if(!n||q<=0)return alert('Enter Product Name and Quantity!');
   let ex=db.stk.find(x=>x.n.toLowerCase()===n.toLowerCase());
   if(ex){ex.q+=q;ex.b=b;ex.s=s;ex.c=c||ex.c;}else db.stk.push({id:Date.now(),c,n,b,s,q});
-  $('stName').value='';$('stQty').value='';sv();alert('Stock Added!');
+  $('stName').value='';$('stQty').value='';sv();alert('Stock Added & Synced!');
 }
 function setRate(){let p=db.stk.find(x=>x.id==$('iProd').value);if(p){$('iRate').value=p.s;calcRow();}}
 function calcRow(){let q=+$('iQty').value||0,r=+$('iRate').value||0,d=+$('iDisc').value||0,g=q*r;$('iNet').value=(g-(g*d/100)).toFixed(2);}
@@ -201,6 +213,9 @@ function rnd(){
   let eb=$('eTbl').querySelector('tbody');eb.innerHTML='';db.exp.forEach(e=>eb.innerHTML+=`<tr><td>${e.dt}</td><td>${e.n}</td><td class="tr">${e.a}</td></tr>`);
 }
 rnd();
+window.addEventListener("online", syncCloud);
+setInterval(syncCloud, 60000);
 </script>
 </body>
 </html>
+
