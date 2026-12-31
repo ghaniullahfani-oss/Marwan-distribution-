@@ -1,354 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marwan Distribution - Executive Cloud ERP</title><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f172a">
-<script>
-(function(){
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 512;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#2563eb';
-  ctx.fillRect(0, 0, 512, 512);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 230px Arial';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('MD', 256, 270);
-  const url = c.toDataURL('image/png');
-  const l1 = document.createElement('link'); l1.rel = 'icon'; l1.href = url;
-  const l2 = document.createElement('link'); l2.rel = 'apple-touch-icon'; l2.href = url;
-  document.head.appendChild(l1); document.head.appendChild(l2);
-  const m = {
-    name: "Marwan Distribution",
-    short_name: "Marwan ERP",
-    start_url: location.href,
-    display: "standalone",
-    background_color: "#0f172a",
-    theme_color: "#0f172a",
-    icons: [{ src: url, sizes: "512x512", type: "image/png" }]
-  };
-  const ml = document.createElement('link');
-  ml.rel = 'manifest';
-  ml.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(m));
-  document.head.appendChild(ml);
-})();
-    </script>
-  
-<style>
-  :root {
-    --primary: #0f172a;
-    --accent: #2563eb;
-    --success: #16a34a;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
-  header {
-    background: var(--primary); color: #fff; padding: 16px;
-    display: flex; justify-content: space-between; align-items: center;
-    position: sticky; top: 0; z-index: 100;
-  }
-  .logo-box { display: flex; align-items: center; gap: 10px; }
-  .logo {
-    background: var(--accent); width: 40px; height: 40px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px;
-  }
-  h1 { margin: 0; font-size: 18px; }
-  .sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-  .btn-top {
-    background: rgba(255,255,255,0.15); border: none; color: #fff;
-    padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
-  }
-  .container { padding: 14px; max-width: 800px; margin: auto; }
-  .card {
-    background: var(--card); border-radius: 12px; padding: 14px;
-    margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  }
-  .profit-card { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; }
-  .profit-val { font-size: 28px; font-weight: bold; margin: 6px 0; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .stat-box { background: var(--card); padding: 12px; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-  .stat-title { font-size: 12px; color: var(--muted); }
-  .stat-num { font-size: 18px; font-weight: bold; margin-top: 4px; }
-  .btn {
-    background: var(--accent); color: #fff; border: none; padding: 10px 14px;
-    border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px;
-  }
-  .btn-green { background: var(--success); }
-  .btn-outline { background: #e2e8f0; color: var(--text); }
-  input, select {
-    width: 100%; padding: 9px; margin: 5px 0 10px; border: 1px solid #cbd5e1;
-    border-radius: 8px; font-size: 14px;
-  }
-  label { font-size: 12px; font-weight: 600; color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e2e8f0; }
-  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
-  .section { display: none; }
-  .section.active { display: block; }
-  nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-    display: flex; justify-content: space-around; padding: 8px 4px;
-    border-top: 1px solid #cbd5e1; z-index: 100;
-  }
-  nav button {
-    background: none; border: none; font-size: 11px; color: var(--muted);
-    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-  }
-  nav button.active { color: var(--accent); font-weight: bold; }
-  .badge { padding: 2px 6px; border-radius: 4px; font-size: 11px; background: #dcfce7; color: #166534; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Adiyan Distribution Management System</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#064e3b">
+  <style>
+    :root {
+      --primary: #059669;
+      --dark: #0f172a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    .header { background: linear-gradient(135deg, #0f172a, #064e3b); color: #fff; padding: 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo { background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 800; font-size: 18px; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-info h1 { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .brand-info p { font-size: 11px; color: #a7f3d0; margin-top: 3px; }
+    .status-pill { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; padding: 4px 9px; border-radius: 20px; font-size: 10px; font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; background: #34d399; border-radius: 50%; }
+    .container { padding: 14px; max-width: 600px; margin: auto; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .hero-card { background: linear-gradient(135deg, #065f46, #047857); color: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25); margin-bottom: 14px; }
+    .hero-card span { font-size: 13px; color: #d1fae5; }
+    .hero-card h2 { font-size: 32px; margin: 6px 0; font-weight: 800; }
+    .hero-sub { font-size: 12px; color: #ecfdf5; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 10px; margin-top: 8px; display: flex; justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .btn { border: none; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; text-align: center; width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-outline { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 5px 9px; font-size: 12px; width: auto; border-radius: 8px; }
+    .stat-box { background: var(--card); padding: 14px; border-radius: 14px; border: 1px solid var(--border); }
+    .stat-box small { color: var(--muted); font-size: 12px; font-weight: 600; display: block; }
+    .stat-box strong { font-size: 19px; display: block; margin: 4px 0; color: var(--dark); font-weight: 800; }
+    .stat-box span { font-size: 11px; color: var(--primary); font-weight: 600; }
+    .card { background: var(--card); padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .card h3 { font-size: 15px; margin-bottom: 12px; color: var(--dark); border-left: 4px solid var(--primary); padding-left: 8px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
+    input, select { width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #f8fafc; color: var(--dark); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { padding: 9px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 700; font-size: 12px; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0; z-index: 100; }
+    .nav-item { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span { font-size: 18px; }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="logo-box">
-    <div class="logo">MD</div>
-    <div>
-      <h1>Marwan Distribution</h1>
-      <div class="sub">Pro: Ghani Ullah • 0305-8621578 | 0334-9213095</div>
-    </div>
-  </div>
-  <button class="btn-top" onclick="exportData()">⬇ Backup</button>
-</header>
-
-<div class="container">
-  <div id="sec-home" class="section active">
-    <div class="card profit-card">
-      <div style="font-size:13px;opacity:0.9;">Net Business Profit (This Month)</div>
-      <div class="profit-val" id="net-profit">Rs 0</div>
-      <div style="font-size:12px;opacity:0.9;">Gross Margin: <b id="gross-margin">Rs 0</b> | Expenses: <b id="total-exp">Rs 0</b></div>
-    </div>
-    <div class="grid-2" style="margin-bottom:12px;">
-      <button class="btn" onclick="showTab('invoice')">+ Create Sale Invoice</button>
-      <button class="btn btn-green" onclick="showTab('purchase')">+ Record Purchase</button>
-    </div>
-    <div class="grid-2" style="margin-bottom:14px;">
-      <div class="stat-box"><div class="stat-title">Today's Sales</div><div class="stat-num" id="today-sales">Rs 0</div><div class="stat-title" id="month-sales">Month: Rs 0</div></div>
-      <div class="stat-box"><div class="stat-title">Stock Inventory</div><div class="stat-num" id="stock-val">Rs 0</div><div class="stat-title" id="stock-count">0 Items in Godown</div></div>
-      <div class="stat-box"><div class="stat-title">Market Receivable</div><div class="stat-num" id="receivable-val">Rs 0</div><div class="stat-title">Customer Udhaar</div></div>
-      <div class="stat-box"><div class="stat-title">Company Payable</div><div class="stat-num" id="payable-val">Rs 0</div><div class="stat-title">Supplier Balance</div></div>
-    </div>
-    <div class="card">
-      <b>Daily Expense (Kharcha)</b>
-      <div class="grid-2" style="margin-top:8px;">
-        <input type="text" id="exp-desc" placeholder="Expense Note (Fuel, Tea...)">
-        <input type="number" id="exp-amt" placeholder="Amount (Rs)">
+  <div class="header">
+    <div class="brand">
+      <div class="logo" id="app-logo">AD</div>
+      <div class="brand-info">
+        <h1 id="app-title">Adiyan Distribution Management System</h1>
+        <p id="app-sub">Pro: Ghani Ullah • 0305-8621578 | 0334-9213095</p>
       </div>
-      <button class="btn btn-outline" onclick="addExpense()">+ Add Expense</button>
-      <div id="exp-list" style="font-size:12px;color:var(--muted);margin-top:8px;">No expenses recorded yet.</div>
     </div>
-    <div class="card">
-      <b>Recent Invoices</b>
-      <table><thead><tr><th>Inv #</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="recent-inv-table"></tbody></table>
-    </div>
+    <div class="status-pill"><div class="dot"></div><span id="net-status">Offline Ready</span></div>
   </div>
 
-  <div id="sec-invoice" class="section">
-    <div class="card">
-      <b>New Sale Invoice (<span id="inv-num-label">INV-1001</span>)</b>
-      <div style="margin-top:10px;">
-        <label>Customer / Shop Name</label><input type="text" id="inv-cust" placeholder="Enter Shop or Customer Name">
+  <div class="container">
+    <div id="sec-home" class="section active">
+      <div class="hero-card">
+        <span>Net Business Profit (This Month)</span>
+        <h2 id="net-profit">Rs 0</h2>
+        <div class="hero-sub">
+          <span>Gross Margin: <b id="gross-margin">Rs 0</b></span>
+          <span>Expenses: <b id="total-exp-sub">Rs 0</b></span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-primary" onclick="switchTab('invoice')">+ Create Sale Invoice</button>
+        <button class="btn btn-dark" onclick="switchTab('purchase')">+ Record Purchase</button>
+      </div>
+      <div class="grid-2">
+        <div class="stat-box"><small>Total Sales</small><strong id="stat-sales">Rs 0</strong><span id="stat-inv-count">0 Invoices</span></div>
+        <div class="stat-box"><small>Stock Inventory</small><strong id="stat-stock-val">Rs 0</strong><span id="stat-stock-items">0 Items in Godown</span></div>
+        <div class="stat-box"><small>Market Receivable</small><strong id="stat-udhaar" style="color:var(--danger)">Rs 0</strong><span>Customer Udhaar</span></div>
+        <div class="stat-box"><small>Company Payable</small><strong id="stat-payable" style="color:var(--accent)">Rs 0</strong><span>Supplier Balance</span></div>
+      </div>
+      <div class="card">
+        <h3>Daily Expense (Kharcha)</h3>
+        <div class="grid-2">
+          <input type="text" id="exp-desc" placeholder="Expense Note (Fuel, Tea)">
+          <input type="number" id="exp-amt" placeholder="Amount (Rs)">
+        </div>
+        <button class="btn btn-outline" onclick="addExpense()">+ Add Expense</button>
+        <div id="exp-list" style="margin-top:10px; font-size:13px;"></div>
+      </div>
+    </div>
+
+    <div id="sec-invoice" class="section">
+      <div class="card">
+        <h3>New Sale Invoice</h3>
+        <label>Customer / Shop Name</label>
+        <input type="text" id="inv-cust" placeholder="Enter Customer or Shop Name">
         <label>Payment Mode</label>
-        <select id="inv-mode"><option value="Cash">Cash</option><option value="Credit">Credit (Udhaar)</option><option value="Online">Online / JazzCash</option></select>
-        <label>Select Product</label><select id="inv-prod" onchange="fillProdRate()"></select>
+        <select id="inv-mode">
+          <option value="Cash">Cash (Naqad)</option>
+          <option value="Udhaar">Udhaar (Market Receivable)</option>
+          <option value="Online">Online (JazzCash / EasyPaisa / Bank)</option>
+        </select>
+        <label>Select Product</label>
+        <select id="inv-prod" onchange="fillRate()"></select>
         <div class="grid-2">
-          <div><label>Rate (Rs)</label><input type="number" id="inv-rate" value="0"></div>
+          <div><label>Rate (Rs)</label><input type="number" id="inv-rate"></div>
           <div><label>Qty</label><input type="number" id="inv-qty" value="1"></div>
-          <div><label>Bonus</label><input type="number" id="inv-bonus" value="0"></div>
-          <div><label>Disc %</label><input type="number" id="inv-disc" value="0"></div>
+          <div><label>Bonus (Free Qty)</label><input type="number" id="inv-bonus" value="0"></div>
+          <div><label>Discount %</label><input type="number" id="inv-disc" value="0"></div>
         </div>
-        <button class="btn btn-outline" onclick="addCartItem()">+ Add Item</button>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="createInvoice()">Save Sale Invoice</button>
       </div>
-      <table><thead><tr><th>Item</th><th>Rate</th><th>Qty+B</th><th>Disc%</th><th>Net</th></tr></thead><tbody id="cart-table"></tbody></table>
-      <div style="text-align:right;font-size:16px;font-weight:bold;margin:12px 0;">GRAND TOTAL: Rs <span id="grand-total">0</span></div>
-      <button class="btn btn-green" onclick="saveInvoice()">Save Invoice</button>
+      <div class="card">
+        <h3>Recent Invoices</h3>
+        <table><thead><tr><th>Customer</th><th>Item</th><th>Net Total</th><th>Mode</th></tr></thead><tbody id="inv-table"></tbody></table>
+      </div>
     </div>
-  </div>
 
-  <div id="sec-purchase" class="section">
-    <div class="card">
-      <b>Record Company Purchase</b>
-      <div style="margin-top:10px;">
-        <label>Company / Supplier</label><input type="text" id="pur-supp" placeholder="Supplier Name">
-        <label>Product Name</label><input type="text" id="pur-prod" placeholder="Product Name">
-        <label>Batch & Expiry</label><input type="text" id="pur-batch" placeholder="Batch / Exp Date">
+    <div id="sec-purchase" class="section">
+      <div class="card">
+        <h3>Record Company Purchase</h3>
+        <label>Company / Supplier Name</label>
+        <input type="text" id="pur-comp" placeholder="Enter Company Name">
+        <label>Product Name</label>
+        <input type="text" id="pur-item" placeholder="Enter Item / Medicine Name">
         <div class="grid-2">
-          <div><label>Qty</label><input type="number" id="pur-qty" value="1"></div>
-          <div><label>Buy Rate</label><input type="number" id="pur-buy" value="0"></div>
+          <div><label>Purchase Rate (Rs)</label><input type="number" id="pur-cost"></div>
+          <div><label>Sale Rate (Rs)</label><input type="number" id="pur-sale"></div>
+          <div><label>Quantity</label><input type="number" id="pur-qty"></div>
+          <div><label>Payment Status</label><select id="pur-status"><option value="Paid">Paid (Cash/Online)</option><option value="Payable">Udhaar (Payable)</option></select></div>
         </div>
-        <label>Sale Rate</label><input type="number" id="pur-sale" value="0">
-        <label>Payment Status</label>
-        <select id="pur-status"><option value="Credit">On Credit (Payable +)</option><option value="Paid">Paid Cash</option></select>
-        <button class="btn" onclick="savePurchase()">+ Add Stock & Save</button>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="addPurchase()">Add to Godown Stock</button>
       </div>
     </div>
-    <div class="card">
-      <b>Purchase History</b>
-      <table><thead><tr><th>Date</th><th>Supplier</th><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody id="pur-table"></tbody></table>
-    </div>
-  </div>
 
-  <div id="sec-stock" class="section">
-    <div class="card">
-      <b>Godown Stock & Rates</b>
-      <table><thead><tr><th>Product</th><th>Stock</th><th>Buy</th><th>Sale</th><th>Value</th></tr></thead><tbody id="stock-table"></tbody></table>
-    </div>
-  </div>
-
-  <div id="sec-cash" class="section">
-    <div class="card">
-      <b>Cash & Online Wasooli Ledger</b>
-      <div style="margin-top:10px;">
-        <label>Party Name</label><input type="text" id="led-party" placeholder="Customer or Supplier Name">
-        <label>Type</label>
-        <select id="led-type"><option value="in">Online / Cash Received (+)</option><option value="out">Cash Paid / Supplier (-)</option></select>
-        <label>Amount (Rs)</label><input type="number" id="led-amt" placeholder="0">
-        <label>Note</label><input type="text" id="led-note" placeholder="Reference / Note">
-        <button class="btn" onclick="saveLedger()">Save Entry</button>
+    <div id="sec-stock" class="section">
+      <div class="card">
+        <h3>Godown Stock Inventory</h3>
+        <table><thead><tr><th>Product</th><th>Sale Rate</th><th>Qty</th><th>Action</th></tr></thead><tbody id="stk-table"></tbody></table>
       </div>
     </div>
-    <div class="card">
-      <b>Recent Cash / Online Entries</b>
-      <table><thead><tr><th>Date</th><th>Party</th><th>Type</th><th>Amount</th></tr></thead><tbody id="led-table"></tbody></table>
+
+    <div id="sec-cash" class="section">
+      <div class="card">
+        <h3>Cash & Online Ledger</h3>
+        <div class="grid-2">
+          <div class="stat-box"><small>Total Cash Sale</small><strong id="cash-total">Rs 0</strong></div>
+          <div class="stat-box"><small>Total Online Sale</small><strong id="online-total">Rs 0</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-cloud" class="section">
+      <div class="card">
+        <h3>Change Software Name & Details</h3>
+                <label>Software / Distribution Name</label>
+        <input type="text" id="set-name" value="Adiyan Distribution Management System">
+        <label>Proprietor & Phone Numbers</label>
+        <input type="text" id="set-sub" value="Pro: Ghani Ullah • 0305-8621578 | 0334-9213095">
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="saveSettings()">Save Name</button>
+      </div>
+
+      <div class="card">
+        <h3>Offline Data Backup</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Your software works 100% offline. Download backup anytime.</p>
+        <button class="btn btn-outline" onclick="exportData()">Download Backup File</button>
+      </div>
     </div>
   </div>
 
-  <div id="sec-cloud" class="section">
-    <div class="card">
-      <b>Cloud Backup (Ghani Ullah)</b>
-      <p style="font-size:13px;color:var(--muted);">Data is automatically saved on your device. Download a backup file anytime.</p>
-      <button class="btn btn-green" onclick="exportData()">⬇ Download Full Backup</button>
-    </div>
+  <div class="nav">
+    <button class="nav-item active" onclick="switchTab('home', this)"><span>📊</span>Home</button>
+    <button class="nav-item" onclick="switchTab('invoice', this)"><span>🧾</span>Invoice</button>
+    <button class="nav-item" onclick="switchTab('purchase', this)"><span>📦</span>Purchase</button>
+    <button class="nav-item" onclick="switchTab('stock', this)"><span>💊</span>Stock</button>
+    <button class="nav-item" onclick="switchTab('cash', this)"><span>💵</span>Cash/Online</button>
+    <button class="nav-item" onclick="switchTab('cloud', this)"><span>⚙️</span>Cloud/Name</button>
   </div>
-</div>
 
-<nav>
-  <button class="active" onclick="showTab('home', this)">📊<span>Home</span></button>
-  <button onclick="showTab('invoice', this)">🧾<span>Invoice</span></button>
-  <button onclick="showTab('purchase', this)">📦<span>Purchase</span></button>
-  <button onclick="showTab('stock', this)">💊<span>Stock</span></button>
-  <button onclick="showTab('cash', this)">💸<span>Cash/Online</span></button>
-  <button onclick="showTab('cloud', this)">☁<span>Cloud</span></button>
-</nav>
+  <script>
+    let db = JSON.parse(localStorage.getItem('adiyan_erp_final')) || {
+      name: 'Adiyan Distribution Management System',
+      sub: 'Pro: Ghani Ullah • 0305-8621578 | 0334-9213095',
+      stock: [],
+      invoices: [],
+      purchases: [],
+      expenses: []
+    };
 
-<script>
-let db = JSON.parse(localStorage.getItem('marwan_erp_v1')) || { stock: {}, invoices: [], purchases: [], expenses: [], ledger: [], receivable: 0, payable: 0 };
-let cart = [];
-function saveDB() { localStorage.setItem('marwan_erp_v1', JSON.stringify(db)); renderAll(); }
-function showTab(tab, el) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('sec-' + tab).classList.add('active');
-  if (el) { document.querySelectorAll('nav button').forEach(b => b.classList.remove('active')); el.classList.add('active'); }
-}
-function savePurchase() {
-  const supp = document.getElementById('pur-supp').value.trim();
-  const prod = document.getElementById('pur-prod').value.trim();
-  const batch = document.getElementById('pur-batch').value.trim();
-  const qty = Number(document.getElementById('pur-qty').value);
-  const buy = Number(document.getElementById('pur-buy').value);
-  const sale = Number(document.getElementById('pur-sale').value);
-  const status = document.getElementById('pur-status').value;
-  if (!prod || qty <= 0) return alert('Enter product name and quantity');
-  if (!db.stock[prod]) db.stock[prod] = { qty: 0, buy: buy, sale: sale, batch: batch };
-  db.stock[prod].qty += qty; db.stock[prod].buy = buy; db.stock[prod].sale = sale;
-  const total = qty * buy;
-  if (status === 'Credit') db.payable += total;
-  db.purchases.unshift({ date: new Date().toLocaleDateString(), supp, prod, qty, total });
-  document.getElementById('pur-prod').value = ''; document.getElementById('pur-qty').value = 1;
-  saveDB(); alert('Stock Added!');
-}
-function fillProdRate() {
-  const prod = document.getElementById('inv-prod').value;
-  if (db.stock[prod]) document.getElementById('inv-rate').value = db.stock[prod].sale;
-}
-function addCartItem() {
-  const prod = document.getElementById('inv-prod').value;
-  const rate = Number(document.getElementById('inv-rate').value);
-  const qty = Number(document.getElementById('inv-qty').value);
-  const bonus = Number(document.getElementById('inv-bonus').value);
-  const disc = Number(document.getElementById('inv-disc').value);
-  if (!prod || qty <= 0) return alert('Select a product and quantity');
-  const gross = rate * qty;
-  const net = Math.round(gross - (gross * disc / 100));
-  const buyRate = db.stock[prod] ? db.stock[prod].buy : 0;
-  const profit = net - (buyRate * (qty + bonus));
-  cart.push({ prod, rate, qty, bonus, disc, net, profit });
-  renderCart();
-}
-function renderCart() {
-  const tbody = document.getElementById('cart-table'); tbody.innerHTML = ''; let total = 0;
-  cart.forEach(c => { total += c.net; tbody.innerHTML += '<tr><td>' + c.prod + '</td><td>' + c.rate + '</td><td>' + c.qty + '+' + c.bonus + '</td><td>' + c.disc + '%</td><td>' + c.net + '</td></tr>'; });
-  document.getElementById('grand-total').innerText = total;
-}
-function saveInvoice() {
-  const cust = document.getElementById('inv-cust').value.trim() || 'Walk-in';
-  const mode = document.getElementById('inv-mode').value;
-  if (cart.length === 0) return alert('Add at least one item');
-  let total = 0, profit = 0;
-  cart.forEach(c => { total += c.net; profit += c.profit; if (db.stock[c.prod]) db.stock[c.prod].qty -= (c.qty + c.bonus); });
-  if (mode === 'Credit') db.receivable += total;
-  const invNum = 'INV-' + (1001 + db.invoices.length);
-  db.invoices.unshift({ num: invNum, date: new Date().toLocaleDateString(), cust, mode, total, profit });
-  cart = []; renderCart(); document.getElementById('inv-cust').value = ''; saveDB(); alert('Invoice Saved!'); showTab('home');
-}
-function addExpense() {
-  const desc = document.getElementById('exp-desc').value.trim();
-  const amt = Number(document.getElementById('exp-amt').value);
-  if (!desc || amt <= 0) return;
-  db.expenses.unshift({ date: new Date().toLocaleDateString(), desc, amt });
-  document.getElementById('exp-desc').value = ''; document.getElementById('exp-amt').value = ''; saveDB();
-}
-function saveLedger() {
-  const party = document.getElementById('led-party').value.trim();
-  const type = document.getElementById('led-type').value;
-  const amt = Number(document.getElementById('led-amt').value);
-  const note = document.getElementById('led-note').value.trim();
-  if (!party || amt <= 0) return;
-  if (type === 'in') db.receivable = Math.max(0, db.receivable - amt); else db.payable = Math.max(0, db.payable - amt);
-  db.ledger.unshift({ date: new Date().toLocaleDateString(), party, type, amt, note });
-  document.getElementById('led-party').value = ''; document.getElementById('led-amt').value = ''; saveDB();
-}
-function exportData() {
-  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Marwan_Distribution_Backup.json'; a.click();
-}
-function renderAll() {
-  const today = new Date().toLocaleDateString();
-  let todaySales = 0, monthSales = 0, grossMargin = 0;
-  db.invoices.forEach(i => { monthSales += i.total; grossMargin += i.profit; if (i.date === today) todaySales += i.total; });
-  let totalExp = db.expenses.reduce((s, e) => s + e.amt, 0);
-  let stockVal = 0, stockItems = 0;
-  const prodSelect = document.getElementById('inv-prod'); const stockTable = document.getElementById('stock-table');
-  prodSelect.innerHTML = '<option value="">-- Select Product --</option>'; stockTable.innerHTML = '';
-  Object.keys(db.stock).forEach(p => {
-    const item = db.stock[p]; const val = item.qty * item.buy; stockVal += val; if (item.qty > 0) stockItems++;
-    prodSelect.innerHTML += '<option value="' + p + '">' + p + ' (Stock: ' + item.qty + ')</option>';
-    stockTable.innerHTML += '<tr><td>' + p + '</td><td>' + item.qty + '</td><td>' + item.buy + '</td><td>' + item.sale + '</td><td>' + val + '</td></tr>';
-  });
-  document.getElementById('net-profit').innerText = 'Rs ' + (grossMargin - totalExp);
-  document.getElementById('gross-margin').innerText = 'Rs ' + grossMargin;
-  document.getElementById('total-exp').innerText = 'Rs ' + totalExp;
-  document.getElementById('today-sales').innerText = 'Rs ' + todaySales;
-  document.getElementById('month-sales').innerText = 'Month: Rs ' + monthSales;
-  document.getElementById('stock-val').innerText = 'Rs ' + stockVal;
-  document.getElementById('stock-count').innerText = stockItems + ' Items in Godown';
-  document.getElementById('receivable-val').innerText = 'Rs ' + db.receivable;
-  document.getElementById('payable-val').innerText = 'Rs ' + db.payable;
-  document.getElementById('inv-num-label').innerText = 'INV-' + (1001 + db.invoices.length);
-  document.getElementById('recent-inv-table').innerHTML = db.invoices.slice(0, 10).map(i => '<tr><td>' + i.num + '</td><td>' + i.cust + '</td><td>Rs ' + i.total + '</td><td><span class="badge">' + i.mode + '</span></td></tr>').join('');
-  document.getElementById('pur-table').innerHTML = db.purchases.slice(0, 15).map(p => '<tr><td>' + p.date + '</td><td>' + p.supp + '</td><td>' + p.prod + '</td><td>' + p.qty + '</td><td>Rs ' + p.total + '</td></tr>').join('');
-  document.getElementById('led-table').innerHTML = db.ledger.slice(0, 15).map(l => '<tr><td>' + l.date + '</td><td>' + l.party + '</td><td>' + (l.type === 'in' ? 'Received (+)' : 'Paid (-)') + '</td><td>Rs ' + l.amt + '</td></tr>').join('');
-  if (db.expenses.length > 0) document.getElementById('exp-list').innerHTML = db.expenses.slice(0, 5).map(e => '<div>• ' + e.desc + ': <b>Rs ' + e.amt + '</b> (' + e.date + ')</div>').join('');
-}
-renderAll();
-</script>
+    function saveDB() {
+      localStorage.setItem('adiyan_erp_final', JSON.stringify(db));
+      renderAll();
+    }
+
+    function switchTab(tab, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+      if (el) {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+      }
+    }
+
+    function saveSettings() {
+      db.name = document.getElementById('set-name').value.trim() || 'Adiyan Distribution Management System';
+      db.sub = document.getElementById('set-sub').value.trim();
+      saveDB();
+      alert('Name Updated Successfully!');
+    }
+
+    function addPurchase() {
+      const comp = document.getElementById('pur-comp').value.trim() || 'Supplier';
+      const name = document.getElementById('pur-item').value.trim();
+      const cost = parseFloat(document.getElementById('pur-cost').value) || 0;
+      const sale = parseFloat(document.getElementById('pur-sale').value) || 0;
+      const qty = parseInt(document.getElementById('pur-qty').value) || 0;
+      const status = document.getElementById('pur-status').value;
+
+      if (!name || qty <= 0) return alert('Enter product name and quantity');
+
+      let existing = db.stock.find(s => s.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.qty += qty;
+        existing.rate = sale;
+        existing.cost = cost;
+      } else {
+        db.stock.push({ id: Date.now(), name, cost, rate: sale, qty });
+      }
+
+      db.purchases.unshift({ id: Date.now(), comp, name, total: cost * qty, status });
+      document.getElementById('pur-item').value = '';
+      document.getElementById('pur-cost').value = '';
+      document.getElementById('pur-sale').value = '';
+      document.getElementById('pur-qty').value = '';
+      saveDB();
+      alert('Stock Added Successfully!');
+    }
+
+    function deleteStock(id) {
+      if (confirm('Delete this item?')) {
+        db.stock = db.stock.filter(s => s.id !== id);
+        saveDB();
+      }
+    }
+
+    function fillRate() {
+      const id = document.getElementById('inv-prod').value;
+      const item = db.stock.find(s => s.id == id);
+      if (item) document.getElementById('inv-rate').value = item.rate;
+    }
+
+    function createInvoice() {
+      const cust = document.getElementById('inv-cust').value.trim() || 'Walk-in Customer';
+      const mode = document.getElementById('inv-mode').value;
+      const prodId = document.getElementById('inv-prod').value;
+      const rate = parseFloat(document.getElementById('inv-rate').value) || 0;
+      const qty = parseInt(document.getElementById('inv-qty').value) || 1;
+      const bonus = parseInt(document.getElementById('inv-bonus').value) || 0;
+      const disc = parseFloat(document.getElementById('inv-disc').value) || 0;
+
+      const item = db.stock.find(s => s.id == prodId);
+      if (!item) return alert('Select a product first!');
+      if (item.qty < (qty + bonus)) return alert('Not enough stock!');
+
+      item.qty -= (qty + bonus);
+      const gross = rate * qty;
+      const netTotal = Math.round(gross - (gross * disc / 100));
+      const profit = netTotal - ((item.cost || 0) * (qty + bonus));
+
+      db.invoices.unshift({ id: Date.now(), cust, item: item.name, qty, bonus, total: netTotal, profit, mode });
+      document.getElementById('inv-cust').value = '';
+      saveDB();
+      alert('Invoice Saved! Net Amount: Rs ' + netTotal);
+    }
+
+    function markPaid(id) {
+      const inv = db.invoices.find(i => i.id === id);
+      if (inv && confirm('Mark this Udhaar invoice as Cash Paid?')) {
+        inv.mode = 'Cash';
+        saveDB();
+      }
+    }
+
+    function addExpense() {
+      const desc = document.getElementById('exp-desc').value.trim();
+      const amt = parseFloat(document.getElementById('exp-amt').value) || 0;
+      if (!desc || amt <= 0) return alert('Enter note and amount');
+      db.expenses.unshift({ id: Date.now(), desc, amt });
+      document.getElementById('exp-desc').value = '';
+      document.getElementById('exp-amt').value = '';
+      saveDB();
+    }
+
+    function exportData() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
+      const dl = document.createElement('a');
+      dl.setAttribute("href", dataStr);
+      dl.setAttribute("download", "Adiyan_Distribution_Backup.json");
+      dl.click();
+    }
+
+    function renderAll() {
+      document.getElementById('app-title').innerText = db.name;
+      document.getElementById('app-sub').innerText = db.sub;
+      document.getElementById('app-logo').innerText = db.name.substring(0, 2).toUpperCase();
+      document.getElementById('set-name').value = db.name;
+      document.getElementById('set-sub').value = db.sub;
+
+      let totalSales = db.invoices.reduce((a, b) => a + b.total, 0);
+      let grossMargin = db.invoices.reduce((a, b) => a + (b.profit || b.total), 0);
+      let totalUdhaar = db.invoices.filter(i => i.mode === 'Udhaar').reduce((a, b) => a + b.total, 0);
+      let cashSales = db.invoices.filter(i => i.mode === 'Cash').reduce((a, b) => a + b.total, 0);
+      let onlineSales = db.invoices.filter(i => i.mode === 'Online').reduce((a, b) => a + b.total, 0);
+      let totalPayable = db.purchases.filter(p => p.status === 'Payable').reduce((a, b) => a + b.total, 0);
+      let totalExp = db.expenses.reduce((a, b) => a + b.amt, 0);
+      let stockVal = db.stock.reduce((a, b) => a + (b.rate * b.qty), 0);
+
+      document.getElementById('net-profit').innerText = 'Rs ' + (grossMargin - totalExp);
+      document.getElementById('gross-margin').innerText = 'Rs ' + grossMargin;
+      document.getElementById('total-exp-sub').innerText = 'Rs ' + totalExp;
+      document.getElementById('stat-sales').innerText = 'Rs ' + totalSales;
+      document.getElementById('stat-inv-count').innerText = db.invoices.length + ' Invoices';
+      document.getElementById('stat-stock-val').innerText = 'Rs ' + stockVal;
+      document.getElementById('stat-stock-items').innerText = db.stock.length + ' Items in Godown';
+      document.getElementById('stat-udhaar').innerText = 'Rs ' + totalUdhaar;
+      document.getElementById('stat-payable').innerText = 'Rs ' + totalPayable;
+      document.getElementById('cash-total').innerText = 'Rs ' + cashSales;
+      document.getElementById('online-total').innerText = 'Rs ' + onlineSales;
+
+      const stkTable = document.getElementById('stk-table');
+      const invProd = document.getElementById('inv-prod');
+      stkTable.innerHTML = '';
+      invProd.innerHTML = '<option value="">-- Select Product --</option>';
+      db.stock.forEach(s => {
+        stkTable.innerHTML += `<tr><td><b>${s.name}</b></td><td>Rs ${s.rate}</td><td>${s.qty}</td><td><button class="btn btn-danger" onclick="deleteStock(${s.id})">Delete</button></td></tr>`;
+        invProd.innerHTML += `<option value="${s.id}">${s.name} (Stock: ${s.qty})</option>`;
+      });
+
+      const invTable = document.getElementById('inv-table');
+      invTable.innerHTML = '';
+      db.invoices.forEach(i => {
+        const statusHtml = i.mode === 'Udhaar'
+          ? `<button class="btn-sm" onclick="markPaid(${i.id})">Udhaar (Clear)</button>`
+          : i.mode;
+        invTable.innerHTML += `<tr><td>${i.cust}</td><td>${i.item} (${i.qty}+${i.bonus})</td><td><b>Rs ${i.total}</b></td><td>${statusHtml}</td></tr>`;
+      });
+
+      document.getElementById('exp-list').innerHTML = db.expenses.slice(0, 5).map(e => `<div style="padding:6px 0; border-bottom:1px solid #f1f5f9;">• ${e.desc}: <b>Rs ${e.amt}</b></div>`).join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      const sw = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('fetch', e => { e.respondWith(fetch(e.request).then(res => { const copy = res.clone(); caches.open('adiyan-offline-v2').then(c => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); });`;
+      navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
+    }
+
+    window.addEventListener('online', () => document.getElementById('net-status').innerText = 'Online & Synced');
+        window.addEventListener('offline', () => document.getElementById('net-status').innerText = 'Offline Mode');
+
+    renderAll();
+  </script>
 </body>
 </html>
+
