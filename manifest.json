@@ -1,0 +1,17 @@
+{
+  "name": "Adiyan Distribution Management System",
+  "short_name": "Adiyan ERP",
+  "start_url": "/Marwan-distribution-/index.html",
+  "scope": "/Marwan-distribution-/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "https://placehold.co",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
