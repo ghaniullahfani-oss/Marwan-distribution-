@@ -170,7 +170,7 @@ rnd();window.addEventListener("online",sync);setInterval(sync,60000);
   <script>
 setInterval(function() {
   const btns = Array.from(document.querySelectorAll('button'));
-  const printBtn = btns.find(b => b.innerText && b.innerText.includes('Print'));
+  const printBtn = btns.find(b => b.innerText && b.innerText.trim() === 'Print / PDF');
 
   if (printBtn && !document.getElementById('wa-img-box')) {
     const btnRow = printBtn.parentElement;
@@ -178,7 +178,7 @@ setInterval(function() {
 
     if (billCard && !billCard.dataset.styled) {
       billCard.dataset.styled = 'true';
-      billCard.style.border = '2px solid #065f46';
+      billCard.style.border = '3px solid #065f46';
       billCard.style.borderRadius = '12px';
       billCard.style.background = '#ffffff';
       
@@ -336,5 +336,6 @@ function makeProBill(mode) {
     document.body.appendChild(modal);
   }, 'image/png');
 }
-    </script>
-    
+      </script>
+  
+  
