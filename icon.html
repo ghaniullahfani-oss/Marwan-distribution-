@@ -1,0 +1,10 @@
+<canvas id="c" width="512" height="512"></canvas>
+<script>
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#059669'; ctx.fillRect(0,0,512,512);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 230px Arial';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('AD', 256, 265);
+  const a = document.createElement('a');
+  a.download = 'favicon.ico'; a.href = c.toDataURL('image/png'); a.click();
+</script>
