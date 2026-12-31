@@ -255,7 +255,7 @@ function makeProBill(mode) {
   ctx.fillStyle = '#1e293b';
   ctx.textAlign = 'left';
   ctx.font = 'bold 19px sans-serif';
-  const infoLines = lines.slice(2, 6).filter(l => !l.includes('SALE INVOICE') && !l.startsWith('Item'));
+  const infoLines = lines.slice(2, 7).filter(l => !l.includes('SALE INVOICE') && !l.startsWith('Item'));
   let y = 180;
   infoLines.forEach(txt => {
     ctx.fillText(txt, 40, y);
