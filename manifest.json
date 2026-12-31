@@ -1,7 +1,7 @@
 {
   "name": "Adiyan Distribution Management System",
   "short_name": "Adiyan ERP",
-  "start_url": "/Marwan-distribution-/",
+  "start_url": "/Marwan-distribution-/index.html",
   "scope": "/Marwan-distribution-/",
   "display": "standalone",
   "background_color": "#0f172a",
@@ -10,10 +10,12 @@
     {
       "src": "favicon.ico.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
+
 
 
 
