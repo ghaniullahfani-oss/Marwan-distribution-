@@ -199,11 +199,11 @@ function handleBillImage(mode) {
     box.style.display = 'grid';
     if (oldRow) oldRow.style.display = '';
     
-    canvas.toBlob(async function(blob) {
+        canvas.toBlob(async function(blob) {
       const fileName = 'Adiyan-Invoice-' + Date.now() + '.png';
       const file = new File([blob], fileName, { type: 'image/png' });
-      
-      if (mode === 'whatsapp' && navigator.canShare && navigator.canShare({ files: [file] })) {
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
             files: [file],
@@ -213,17 +213,26 @@ function handleBillImage(mode) {
           return;
         } catch (err) {}
       }
-      
-      const link = document.createElement('a');
-      link.download = fileName;
-      link.href = URL.createObjectURL(blob);
-      link.click();
-      
-      if (mode === 'whatsapp') {
-        alert('بل کی تصویر گیلری میں سیو ہو گئی ہے، اب آپ اسے واٹس ایپ پر بھیج سکتے ہیں۔');
-      }
+
+      const reader = new FileReader();
+      reader.onloadend = function() {
+        const base64data = reader.result;
+        const link = document.createElement('a');
+        link.href = base64data;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        let box = document.createElement('div');
+        box.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;';
+        box.innerHTML = '<p style="color:#fff;font-family:sans-serif;margin-bottom:10px;text-align:center;">تصویر پر انگلی دبا کر رکھیں اور Save Image کریں</p><img src="' + base64data + '" style="max-width:100%;max-height:75vh;border-radius:8px;background:#fff;"/><button onclick="this.parentElement.remove()" style="margin-top:15px;padding:10px 25px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-size:16px;">Close (بند کریں)</button>';
+        document.body.appendChild(box);
+      };
+      reader.readAsDataURL(blob);
     }, 'image/png');
   });
+      
 }
       </script>
   
