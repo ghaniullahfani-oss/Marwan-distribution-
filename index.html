@@ -167,5 +167,65 @@ let eb=$('eTbl').querySelector('tbody');eb.innerHTML='';db.exp.forEach((e,i)=>eb
 }
 rnd();window.addEventListener("online",sync);setInterval(sync,60000);
 </script>
+  <script src="https://cloudflare.com"></script>
+<script>
+setInterval(function() {
+  const btns = Array.from(document.querySelectorAll('button'));
+  const printBtn = btns.find(b => b.innerText.includes('Print / PDF'));
+  
+  if (printBtn && !document.getElementById('wa-img-box')) {
+    const btnRow = printBtn.parentElement;
+    const newBox = document.createElement('div');
+    newBox.id = 'wa-img-box';
+    newBox.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;';
+    
+    newBox.innerHTML = `
+      <button type="button" onclick="handleBillImage('whatsapp')" style="background:#25D366; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:bold; font-size:14px;">WhatsApp Image</button>
+      <button type="button" onclick="handleBillImage('gallery')" style="background:#2563eb; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:bold; font-size:14px;">Save Gallery</button>
+    `;
+    btnRow.parentElement.appendChild(newBox);
+  }
+}, 500);
+
+function handleBillImage(mode) {
+  const box = document.getElementById('wa-img-box');
+  const oldRow = box.previousElementSibling;
+  const billCard = box.parentElement;
+  
+  box.style.display = 'none';
+  if (oldRow) oldRow.style.display = 'none';
+  
+  html2canvas(billCard, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
+    box.style.display = 'grid';
+    if (oldRow) oldRow.style.display = '';
+    
+    canvas.toBlob(async function(blob) {
+      const fileName = 'Adiyan-Invoice-' + Date.now() + '.png';
+      const file = new File([blob], fileName, { type: 'image/png' });
+      
+      if (mode === 'whatsapp' && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Sale Invoice',
+            text: 'Adiyan Distribution Management System'
+          });
+          return;
+        } catch (err) {}
+      }
+      
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      
+      if (mode === 'whatsapp') {
+        alert('بل کی تصویر گیلری میں سیو ہو گئی ہے، اب آپ اسے واٹس ایپ پر بھیج سکتے ہیں۔');
+      }
+    }, 'image/png');
+  });
+}
+      </script>
+  
 </body>
 </html>
