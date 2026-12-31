@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adiyan Distribution ERP - Pro</title><link rel="manifest" href="manifest.json">
-  
+<title>Adiyan Distribution ERP - Pro</title>
+<link rel="manifest" href="manifest.json">
 <style>
 :root{--p:#065f46;--d:#0f172a;--bg:#f1f5f9;--c:#fff;--r:#dc2626;--b:#cbd5e1}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
@@ -27,7 +27,7 @@ label{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:3
 input,select{width:100%;padding:8px;border:1px solid var(--b);border-radius:8px;font-size:13px;background:#fff}
 .ro{background:#f8fafc;font-weight:700;color:var(--p)}
 .btn{width:100%;padding:10px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
-.bp{background:var(--p);color:#fff}.bd{background:var(--d);color:#fff}.br{background:var(--r);color:#fff}.bsm{padding:4px 8px;font-size:11px;width:auto}
+.bp{background:var(--p);color:#fff}.bd{background:var(--d);color:#fff}.br{background:var(--r);color:#fff}.bsm{padding:4px 7px;font-size:11px;width:auto}
 .tw{overflow-x:auto;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th{background:#f8fafc;text-align:left;padding:7px;border-bottom:2px solid var(--b);color:#475569;white-space:nowrap}
@@ -43,181 +43,126 @@ td{padding:7px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
 </head>
 <body>
 <div class="hdr"><div><h1 id="dTitle">Adiyan Distribution Management System</h1><p id="dSub">Pro: Ghani Ullah • 0305-8621578 | 0334-9213095</p></div><span class="bdg">● ERP Pro</span></div>
-
 <div class="box">
-  <!-- HOME -->
   <div id="s-home" class="sec act">
-    <div class="pbox"><div style="font-size:12px;opacity:.9">Net Business Profit (After Discount & Expense)</div><h2 id="mProf">Rs 0</h2><div class="psub"><span>Gross Margin: <b id="mMarg">Rs 0</b></span><span>Expenses: <b id="mExp">Rs 0</b></span></div></div>
-    <div class="g2"><button class="btn bp" onclick="go('inv')">+ Create Sale Invoice</button><button class="btn bd" onclick="go('stk')">+ Add Stock / Purchase</button></div>
+    <div class="pbox"><div style="font-size:12px;opacity:.9">Net Business Profit</div><h2 id="mProf">Rs 0</h2><div class="psub"><span>Margin: <b id="mMarg">Rs 0</b></span><span>Expense: <b id="mExp">Rs 0</b></span></div></div>
+    <div class="g2"><button class="btn bp" onclick="go('inv')">+ Create Sale Invoice</button><button class="btn bd" onclick="go('stk')">+ Add Stock</button></div>
     <div class="g2">
       <div class="sc"><div class="sl">Total Net Sales</div><div class="sv" id="mSale">Rs 0</div><div class="ss" id="mCnt">0 Invoices</div></div>
-      <div class="sc"><div class="sl">Godown Stock Value</div><div class="sv" id="mSval">Rs 0</div><div class="ss" id="mSit">0 Products</div></div>
-      <div class="sc"><div class="sl">Market Receivable (Udhaar)</div><div class="sv tred" id="mUdh">Rs 0</div><div class="ss">Customer Balance</div></div>
-      <div class="sc"><div class="sl">Cash Received</div><div class="sv tgrn" id="mCash">Rs 0</div><div class="ss">Total Recovery</div></div>
+      <div class="sc"><div class="sl">Stock Value</div><div class="sv" id="mSval">Rs 0</div><div class="ss" id="mSit">0 Products</div></div>
+      <div class="sc"><div class="sl">Market Udhaar</div><div class="sv tred" id="mUdh">Rs 0</div><div class="ss">Receivable</div></div>
+      <div class="sc"><div class="sl">Cash Received</div><div class="sv tgrn" id="mCash">Rs 0</div><div class="ss">Recovery</div></div>
     </div>
-    <div class="crd"><div class="ct">Daily Expense (Kharcha)</div><div class="g2"><input type="text" id="eNote" placeholder="Expense Note (Fuel, Tea)"><input type="number" id="eAmt" placeholder="Amount (Rs)"></div><button class="btn bd" onclick="addExp()">+ Add Expense</button><div class="tw"><table id="eTbl"><thead><tr><th>Date</th><th>Note</th><th class="tr">Amount</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="crd"><div class="ct">Daily Expense (Kharcha)</div><div class="g2"><input type="text" id="eNote" placeholder="Expense Note"><input type="number" id="eAmt" placeholder="Amount (Rs)"></div><button class="btn bd" onclick="addExp()">+ Add Expense</button><div class="tw"><table id="eTbl"><thead><tr><th>Date</th><th>Note</th><th class="tr">Amount</th></tr></thead><tbody></tbody></table></div></div>
   </div>
-
-  <!-- INVOICE -->
   <div id="s-inv" class="sec">
-    <div class="crd"><div class="ct">Create Distribution Invoice (Auto Discount %)</div>
+    <div class="crd"><div class="ct">Create Invoice (Auto Discount %)</div>
       <div class="g2">
-        <div><label>Customer / Store Name *</label><input type="text" id="iCust" list="cList" placeholder="Enter Customer"><datalist id="cList"></datalist></div>
-        <div><label>Salesman Name *</label><input type="text" id="iSm" list="smList" placeholder="Select Salesman"><datalist id="smList"></datalist></div>
+        <div><label>Customer / Store *</label><input type="text" id="iCust" list="cList" placeholder="Customer Name"><datalist id="cList"></datalist></div>
+        <div><label>Salesman *</label><input type="text" id="iSm" list="smList" placeholder="Salesman Name"><datalist id="smList"></datalist></div>
       </div>
       <div style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:8px">
         <div style="margin-bottom:6px"><label>Select Product</label><select id="iProd" onchange="setRate()"><option value="">-- Choose Item --</option></select></div>
         <div class="g4">
           <div><label>Qty</label><input type="number" id="iQty" value="1" min="1" oninput="calcRow()"></div>
-          <div><label>Rate (Rs)</label><input type="number" id="iRate" placeholder="0" oninput="calcRow()"></div>
-          <div><label>Disc (%)</label><input type="number" id="iDisc" value="0" min="0" max="100" oninput="calcRow()"></div>
-          <div><label>Net Total</label><input type="number" id="iNet" class="ro" readonly></div>
+          <div><label>Rate</label><input type="number" id="iRate" placeholder="0" oninput="calcRow()"></div>
+          <div><label>Disc %</label><input type="number" id="iDisc" value="0" oninput="calcRow()"></div>
+          <div><label>Net</label><input type="number" id="iNet" class="ro" readonly></div>
         </div>
-        <button class="btn bd" onclick="addCart()">+ Add Item to Bill</button>
+        <button class="btn bd" onclick="addCart()">+ Add Item</button>
       </div>
-      <div class="tw"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Disc%</th><th class="tr">Net Amt</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Disc%</th><th class="tr">Net</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div>
       <div style="margin-top:10px;border-top:2px solid #e2e8f0;padding-top:10px">
         <div class="g2">
-          <div><label>Extra Flat Discount (Rs)</label><input type="number" id="iExDisc" value="0" oninput="calcTot()"></div>
-          <div><label>Grand Net Bill (Rs)</label><input type="number" id="iGrand" class="ro" readonly></div>
-          <div><label>Cash Received Now (Rs)</label><input type="number" id="iPaid" value="0" oninput="calcTot()"></div>
-          <div><label>Remaining Udhaar (Rs)</label><input type="number" id="iBal" class="ro" style="color:var(--r)" readonly></div>
+          <div><label>Extra Disc (Rs)</label><input type="number" id="iExDisc" value="0" oninput="calcTot()"></div>
+          <div><label>Grand Bill (Rs)</label><input type="number" id="iGrand" class="ro" readonly></div>
+          <div><label>Cash Paid (Rs)</label><input type="number" id="iPaid" value="0" oninput="calcTot()"></div>
+          <div><label>Udhaar (Rs)</label><input type="number" id="iBal" class="ro" style="color:var(--r)" readonly></div>
         </div>
-        <button class="btn bp" onclick="saveInv()">Save & Generate Invoice</button>
+        <button class="btn bp" onclick="saveInv()">Save & Print Invoice</button>
       </div>
     </div>
-    <div class="crd"><div class="ct">Recent Invoices</div><div class="tw"><table><thead><tr><th>Inv#</th><th>Customer</th><th>Salesman</th><th class="tr">Net Bill</th><th class="tr">Udhaar</th><th>Bill</th></tr></thead><tbody id="ihBody"></tbody></table></div></div>
+    <div class="crd"><div class="ct">Recent Invoices (Bill / Edit / Delete)</div><div class="tw"><table><thead><tr><th>Inv#</th><th>Customer</th><th>Salesman</th><th class="tr">Bill</th><th class="tr">Udhaar</th><th>Actions</th></tr></thead><tbody id="ihBody"></tbody></table></div></div>
   </div>
-
-  <!-- STOCK -->
   <div id="s-stk" class="sec">
-    <div class="crd"><div class="ct">Add / Purchase Stock</div>
-      <div style="margin-bottom:6px"><label>Company / Supplier</label><input type="text" id="stComp" placeholder="e.g. Mediate Pharmaceutical"></div>
-      <div style="margin-bottom:6px"><label>Product Name & Packing</label><input type="text" id="stName" placeholder="e.g. M.kort 40mg inj/ML"></div>
+    <div class="crd"><div class="ct">Add Stock</div>
+      <div style="margin-bottom:6px"><label>Company</label><input type="text" id="stComp" placeholder="Company Name"></div>
+      <div style="margin-bottom:6px"><label>Product Name</label><input type="text" id="stName" placeholder="Product Name"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px">
-        <div><label>Buy Rate</label><input type="number" id="stBuy" placeholder="42.63"></div>
-        <div><label>Sale Rate</label><input type="number" id="stSell" placeholder="65"></div>
-        <div><label>Quantity</label><input type="number" id="stQty" placeholder="100"></div>
+        <div><label>Buy Rate</label><input type="number" id="stBuy" placeholder="0"></div>
+        <div><label>Sale Rate</label><input type="number" id="stSell" placeholder="0"></div>
+        <div><label>Qty</label><input type="number" id="stQty" placeholder="0"></div>
       </div>
       <button class="btn bp" onclick="addStk()">+ Save Stock</button>
     </div>
-    <div class="crd"><div class="ct">Available Stock in Godown</div><div class="tw"><table><thead><tr><th>Product</th><th>Company</th><th>Qty</th><th>Buy</th><th>Sell</th><th class="tr">Total Value</th></tr></thead><tbody id="stBody"></tbody></table></div></div>
+    <div class="crd"><div class="ct">Godown Stock (Edit / Delete)</div><div class="tw"><table><thead><tr><th>Product</th><th>Company</th><th>Qty</th><th>Buy</th><th>Sell</th><th class="tr">Actions</th></tr></thead><tbody id="stBody"></tbody></table></div></div>
   </div>
-
-  <!-- KHATA & SALESMAN -->
   <div id="s-ldg" class="sec">
-    <div class="crd"><div class="ct">Customer Udhaar Ledger (Khata)</div><div class="tw"><table><thead><tr><th>Customer Name</th><th class="tr">Total Billed</th><th class="tr">Paid</th><th class="tr">Udhaar</th><th>Action</th></tr></thead><tbody id="clBody"></tbody></table></div></div>
-    <div class="crd"><div class="ct">Salesman Performance Report</div><div class="tw"><table><thead><tr><th>Salesman Name</th><th class="tr">Invoices</th><th class="tr">Total Net Sale</th></tr></thead><tbody id="slBody"></tbody></table></div></div>
+    <div class="crd"><div class="ct">Customer Udhaar Khata</div><div class="tw"><table><thead><tr><th>Customer</th><th class="tr">Billed</th><th class="tr">Paid</th><th class="tr">Udhaar</th><th>Action</th></tr></thead><tbody id="clBody"></tbody></table></div></div>
+    <div class="crd"><div class="ct">Salesman Report</div><div class="tw"><table><thead><tr><th>Salesman</th><th class="tr">Invoices</th><th class="tr">Total Sale</th></tr></thead><tbody id="slBody"></tbody></table></div></div>
   </div>
-
-  <!-- SETTINGS -->
   <div id="s-set" class="sec">
     <div class="crd"><div class="ct">Business Details</div>
       <div style="margin-bottom:6px"><label>Distribution Name</label><input type="text" id="setT" value="Adiyan Distribution Management System"></div>
       <div style="margin-bottom:8px"><label>Proprietor & Contact</label><input type="text" id="setS" value="Pro: Ghani Ullah • 0305-8621578 | 0334-9213095"></div>
       <button class="btn bp" onclick="saveSet()">Save Details</button>
     </div>
-        <div class="crd"><div class="ct">Data Backup</div><p style="font-size:12px;color:#64748b;margin-bottom:8px">Download your complete business data file safely.</p><button class="btn bd" onclick="dlBak()">Download Backup File (.json)</button></div>
+    <div class="crd"><div class="ct">Backup</div><button class="btn bd" onclick="dlBak()">Download Backup (.json)</button></div>
   </div>
 </div>
-
-<!-- PRINT MODAL -->
 <div id="pMod" class="mod"><div class="mc"><div id="pa">
-  <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:8px"><h2 id="pT" style="margin:0"></h2><p id="pS" style="font-size:11px;margin:3px 0"></p><h4 style="margin:4px 0;text-decoration:underline">SALE INVOICE</h4></div>
+  <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:8px"><h2 id="pT" style="margin:0;font-size:18px"></h2><p id="pS" style="font-size:11px;margin:3px 0"></p><h4 style="margin:4px 0">SALE INVOICE</h4></div>
   <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><div><b>Customer:</b> <span id="pC"></span><br><b>Salesman:</b> <span id="pSm"></span></div><div style="text-align:right"><b>Inv #:</b> <span id="pNo"></span><br><b>Date:</b> <span id="pDt"></span></div></div>
-  <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px" border="1"><thead><tr style="background:#eee"><th style="padding:4px">Item</th><th style="padding:4px">Qty</th><th style="padding:4px">Rate</th><th style="padding:4px">Disc%</th><th style="padding:4px;text-align:right">Net Amt</th></tr></thead><tbody id="pIt"></tbody></table>
-  <div style="text-align:right;font-size:13px;line-height:1.5"><div>Extra Discount: Rs <b id="pEx">0</b></div><div style="font-size:15px">Grand Total: Rs <b id="pGr">0</b></div><div>Cash Paid: Rs <b id="pPd">0</b></div><div style="color:red">Remaining Udhaar: Rs <b id="pBl">0</b></div></div>
-</div><div class="g2 np" style="margin-top:12px"><button class="btn bp" onclick="window.print()">Print / Save PDF</button><button class="btn br" onclick="document.getElementById('pMod').style.display='none'">Close</button></div></div></div>
-
+  <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px" border="1"><thead><tr style="background:#eee"><th style="padding:4px">Item</th><th style="padding:4px">Qty</th><th style="padding:4px">Rate</th><th style="padding:4px">Disc%</th><th style="padding:4px;text-align:right">Net</th></tr></thead><tbody id="pIt"></tbody></table>
+  <div style="text-align:right;font-size:13px;line-height:1.5"><div>Extra Disc: Rs <b id="pEx">0</b></div><div style="font-size:15px">Grand Total: Rs <b id="pGr">0</b></div><div>Cash Paid: Rs <b id="pPd">0</b></div><div style="color:red">Udhaar: Rs <b id="pBl">0</b></div></div>
+</div><div class="g2 np" style="margin-top:12px"><button class="btn bp" onclick="window.print()">Print / PDF</button><button class="btn br" onclick="document.getElementById('pMod').style.display='none'">Close</button></div></div></div>
 <div class="nav">
   <div class="ni act" onclick="go('home',this)"><span class="nic">📊</span>Home</div>
   <div class="ni" onclick="go('inv',this)"><span class="nic">🧾</span>Invoice</div>
   <div class="ni" onclick="go('stk',this)"><span class="nic">📦</span>Stock</div>
-  <div class="ni" onclick="go('ldg',this)"><span class="nic">📒</span>Khata/Salesman</div>
+  <div class="ni" onclick="go('ldg',this)"><span class="nic">📒</span>Khata</div>
   <div class="ni" onclick="go('set',this)"><span class="nic">⚙️</span>Settings</div>
 </div>
-
-
 <script>
-const GOOGLE_SHEET_URL = atob("aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy8=") + "AKfycbzkIjNqMpAw3zbpMYz0s3bV0XNUW1FjndJl6D6tYfolOsHrU3b_wY_TaVjp7w8YdVoF/exec";
-  
-  
-
+const URL_SHEET=atob("aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy8=")+"AKfycbzkIjNqMpAw3zbpMYz0s3bV0XNUW1FjndJl6D6tYfolOsHrU3b_wY_TaVjp7w8YdVoF/exec";
 let db=JSON.parse(localStorage.getItem('adiyan_erp'))||{set:{t:'Adiyan Distribution Management System',s:'Pro: Ghani Ullah • 0305-8621578 | 0334-9213095'},stk:[],inv:[],exp:[],rec:[]};
-let cart=[];
-const $=id=>document.getElementById(id);
-
-function syncCloud(){
-  if(!navigator.onLine || GOOGLE_SHEET_URL.includes("PASTE_YOUR")) return;
-  fetch(GOOGLE_SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(db)})
-  .then(()=>{document.querySelector('.bdg').innerText="● Cloud Synced";})
-  .catch(()=>{document.querySelector('.bdg').innerText="● Offline";});
-}
-
-function sv(){localStorage.setItem('adiyan_erp',JSON.stringify(db));rnd();syncCloud();}
+let cart=[];const $=id=>document.getElementById(id);
+function sync(){if(!navigator.onLine)return;fetch(URL_SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(db)}).then(()=>{document.querySelector('.bdg').innerText="● Cloud Synced";}).catch(()=>{document.querySelector('.bdg').innerText="● Offline";});}
+function sv(){localStorage.setItem('adiyan_erp',JSON.stringify(db));rnd();sync();}
 function go(id,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));$('s-'+id).classList.add('act');if(el){document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));el.classList.add('act');}}
-function addStk(){
-  let c=$('stComp').value.trim(),n=$('stName').value.trim(),b=+$('stBuy').value||0,s=+$('stSell').value||0,q=parseInt($('stQty').value)||0;
-  if(!n||q<=0)return alert('Enter Product Name and Quantity!');
-  let ex=db.stk.find(x=>x.n.toLowerCase()===n.toLowerCase());
-  if(ex){ex.q+=q;ex.b=b;ex.s=s;ex.c=c||ex.c;}else db.stk.push({id:Date.now(),c,n,b,s,q});
-  $('stName').value='';$('stQty').value='';sv();alert('Stock Added & Synced!');
-}
+function addStk(){let c=$('stComp').value.trim(),n=$('stName').value.trim(),b=+$('stBuy').value||0,s=+$('stSell').value||0,q=parseInt($('stQty').value)||0;if(!n||q<=0)return alert('Enter Name & Qty!');let ex=db.stk.find(x=>x.n.toLowerCase()===n.toLowerCase());if(ex){ex.q+=q;ex.b=b;ex.s=s;ex.c=c||ex.c;}else db.stk.push({id:Date.now(),c,n,b,s,q});$('stName').value='';$('stQty').value='';sv();alert('Stock Saved!');}
+function editStk(i){let s=db.stk[i],nn=prompt('Name:',s.n);if(nn===null)return;let nq=prompt('Qty:',s.q);if(nq===null)return;let nb=prompt('Buy:',s.b);if(nb===null)return;let ns=prompt('Sell:',s.s);if(ns===null)return;s.n=nn.trim()||s.n;s.q=parseInt(nq)||0;s.b=parseFloat(nb)||0;s.s=parseFloat(ns)||0;sv();}
+function delStk(i){if(confirm('Delete item?')){db.stk.splice(i,1);sv();}}
 function setRate(){let p=db.stk.find(x=>x.id==$('iProd').value);if(p){$('iRate').value=p.s;calcRow();}}
 function calcRow(){let q=+$('iQty').value||0,r=+$('iRate').value||0,d=+$('iDisc').value||0,g=q*r;$('iNet').value=(g-(g*d/100)).toFixed(2);}
-function addCart(){
-  let p=db.stk.find(x=>x.id==$('iProd').value);if(!p)return alert('Select a product first!');
-  let q=+$('iQty').value||0,r=+$('iRate').value||0,d=+$('iDisc').value||0;
-  if(q<=0||q>p.q)return alert('Invalid or low stock! Available: '+p.q);
-  let g=q*r,net=g-(g*d/100);
-  cart.push({pid:p.id,n:p.n,q,r,d,net,pr:net-(q*p.b)});
-  rndCart();$('iQty').value=1;$('iDisc').value=0;calcRow();
-}
+function addCart(){let p=db.stk.find(x=>x.id==$('iProd').value);if(!p)return alert('Select product!');let q=+$('iQty').value||0,r=+$('iRate').value||0,d=+$('iDisc').value||0;if(q<=0||q>p.q)return alert('Low stock: '+p.q);let g=q*r,net=g-(g*d/100);cart.push({pid:p.id,n:p.n,q,r,d,net,pr:net-(q*p.b)});rndCart();$('iQty').value=1;$('iDisc').value=0;calcRow();}
 function delCart(i){cart.splice(i,1);rndCart();}
-function rndCart(){
-  let tb=$('cBody');tb.innerHTML='';
-  cart.forEach((x,i)=>tb.innerHTML+=`<tr><td>${x.n}</td><td>${x.q}</td><td>${x.r}</td><td>${x.d}%</td><td class="tr">${x.net.toFixed(0)}</td><td><button class="btn br bsm" onclick="delCart(${i})">X</button></td></tr>`);
-  calcTot();
-}
-function calcTot(){
-  let sub=cart.reduce((a,b)=>a+b.net,0),ex=+$('iExDisc').value||0,gr=Math.max(0,sub-ex),pd=+$('iPaid').value||0;
-  $('iGrand').value=gr.toFixed(0);$('iBal').value=(gr-pd).toFixed(0);
-}
-function saveInv(){
-  let c=$('iCust').value.trim(),sm=$('iSm').value.trim()||'Direct / Counter';
-  if(!c||!cart.length)return alert('Enter Customer Name and add items!');
-  let ex=+$('iExDisc').value||0,gr=+$('iGrand').value||0,pd=+$('iPaid').value||0,pr=cart.reduce((a,b)=>a+b.pr,0)-ex;
-  cart.forEach(x=>{let s=db.stk.find(y=>y.id==x.pid);if(s)s.q-=x.q;});
-  db.inv.unshift({no:'INV-'+(db.inv.length+1001),dt:new Date().toLocaleDateString('en-GB'),c,sm,it:[...cart],ex,gr,pd,bl:gr-pd,pr});
-  cart=[];$('iCust').value='';$('iExDisc').value=0;$('iPaid').value=0;rndCart();sv();viewInv(0);
-}
-function viewInv(i){
-  let x=db.inv[i];$('pT').innerText=db.set.t;$('pS').innerText=db.set.s;$('pC').innerText=x.c;$('pSm').innerText=x.sm;$('pNo').innerText=x.no;$('pDt').innerText=x.dt;$('pEx').innerText=x.ex;$('pGr').innerText=x.gr;$('pPd').innerText=x.pd;$('pBl').innerText=x.bl;
-  let tb=$('pIt');tb.innerHTML='';x.it.forEach(m=>tb.innerHTML+=`<tr><td style="padding:4px">${m.n}</td><td style="padding:4px">${m.q}</td><td style="padding:4px">${m.r}</td><td style="padding:4px">${m.d}%</td><td style="padding:4px;text-align:right">${m.net.toFixed(0)}</td></tr>`);
-  $('pMod').style.display='block';
-}
-function recPay(c){let a=+prompt('Cash Received from '+c+' (Rs):');if(a>0){db.rec.push({dt:new Date().toLocaleDateString('en-GB'),c,a});sv();alert('Payment Recorded!');}}
+function rndCart(){let tb=$('cBody');tb.innerHTML='';cart.forEach((x,i)=>tb.innerHTML+=`<tr><td>${x.n}</td><td>${x.q}</td><td>${x.r}</td><td>${x.d}%</td><td class="tr">${x.net.toFixed(0)}</td><td><button class="btn br bsm" onclick="delCart(${i})">X</button></td></tr>`);calcTot();}
+function calcTot(){let sub=cart.reduce((a,b)=>a+b.net,0),ex=+$('iExDisc').value||0,gr=Math.max(0,sub-ex),pd=+$('iPaid').value||0;$('iGrand').value=gr.toFixed(0);$('iBal').value=(gr-pd).toFixed(0);}
+function saveInv(){let c=$('iCust').value.trim(),sm=$('iSm').value.trim()||'Direct';if(!c||!cart.length)return alert('Enter Customer & Items!');let ex=+$('iExDisc').value||0,gr=+$('iGrand').value||0,pd=+$('iPaid').value||0,pr=cart.reduce((a,b)=>a+b.pr,0)-ex;cart.forEach(x=>{let s=db.stk.find(y=>y.id==x.pid);if(s)s.q-=x.q;});db.inv.unshift({no:'INV-'+(db.inv.length+1001),dt:new Date().toLocaleDateString('en-GB'),c,sm,it:[...cart],ex,gr,pd,bl:gr-pd,pr});cart=[];$('iCust').value='';$('iExDisc').value=0;$('iPaid').value=0;rndCart();sv();viewInv(0);}
+function editInv(i){let inv=db.inv[i],nc=prompt('Customer:',inv.c);if(nc===null)return;let npd=prompt('Cash Paid:',inv.pd);if(npd===null)return;inv.c=nc.trim()||inv.c;inv.pd=parseFloat(npd)||0;inv.bl=inv.gr-inv.pd;sv();}
+function delInv(i){if(!confirm('Delete Bill? Stock will return.'))return;let inv=db.inv[i];inv.it.forEach(x=>{let s=db.stk.find(y=>y.id==x.pid);if(s)s.q+=x.q;});db.inv.splice(i,1);sv();}
+function viewInv(i){let x=db.inv[i];$('pT').innerText=db.set.t;$('pS').innerText=db.set.s;$('pC').innerText=x.c;$('pSm').innerText=x.sm;$('pNo').innerText=x.no;$('pDt').innerText=x.dt;$('pEx').innerText=x.ex;$('pGr').innerText=x.gr;$('pPd').innerText=x.pd;$('pBl').innerText=x.bl;let tb=$('pIt');tb.innerHTML='';x.it.forEach(m=>tb.innerHTML+=`<tr><td style="padding:4px">${m.n}</td><td style="padding:4px">${m.q}</td><td style="padding:4px">${m.r}</td><td style="padding:4px">${m.d}%</td><td style="padding:4px;text-align:right">${m.net.toFixed(0)}</td></tr>`);$('pMod').style.display='block';}
+function recPay(c){let a=+prompt('Cash Received from '+c+':');if(a>0){db.rec.unshift({dt:new Date().toLocaleDateString('en-GB'),c,a});sv();}}
 function addExp(){let n=$('eNote').value.trim(),a=+$('eAmt').value||0;if(n&&a>0){db.exp.unshift({dt:new Date().toLocaleDateString('en-GB'),n,a});$('eNote').value='';$('eAmt').value='';sv();}}
+function delExp(i){if(confirm('Delete Expense?')){db.exp.splice(i,1);sv();}}
 function saveSet(){db.set.t=$('setT').value;db.set.s=$('setS').value;sv();alert('Saved!');}
 function dlBak(){let a=document.createElement('a');a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(db));a.download="Adiyan_Backup.json";a.click();}
 function rnd(){
-  $('dTitle').innerText=db.set.t;$('dSub').innerText=db.set.s;
-  let ts=db.inv.reduce((a,b)=>a+b.gr,0),gp=db.inv.reduce((a,b)=>a+b.pr,0),te=db.exp.reduce((a,b)=>a+b.a,0),svl=db.stk.reduce((a,b)=>a+(b.q*b.b),0),tc=db.inv.reduce((a,b)=>a+b.pd,0)+db.rec.reduce((a,b)=>a+b.a,0);
-  $('mProf').innerText='Rs '+(gp-te).toLocaleString();$('mMarg').innerText='Rs '+gp.toLocaleString();$('mExp').innerText='Rs '+te.toLocaleString();$('mSale').innerText='Rs '+ts.toLocaleString();$('mCnt').innerText=db.inv.length+' Invoices';$('mSval').innerText='Rs '+svl.toLocaleString();$('mSit').innerText=db.stk.length+' Products';$('mUdh').innerText='Rs '+Math.max(0,ts-tc).toLocaleString();$('mCash').innerText='Rs '+tc.toLocaleString();
-  let ps=$('iProd'),sb=$('stBody');ps.innerHTML='<option value="">-- Choose Item --</option>';sb.innerHTML='';
-  db.stk.forEach(s=>{ps.innerHTML+=`<option value="${s.id}">${s.n} (Stock: ${s.q} | Rs ${s.s})</option>`;sb.innerHTML+=`<tr><td><b>${s.n}</b></td><td>${s.c||'-'}</td><td>${s.q}</td><td>${s.b}</td><td>${s.s}</td><td class="tr">${(s.q*s.b).toLocaleString()}</td></tr>`;});
-  let ib=$('ihBody');ib.innerHTML='';db.inv.forEach((x,i)=>ib.innerHTML+=`<tr><td>${x.no}</td><td>${x.c}</td><td>${x.sm}</td><td class="tr">${x.gr}</td><td class="tr tred">${x.bl}</td><td><button class="btn bd bsm" onclick="viewInv(${i})">Bill</button></td></tr>`);
-  let cm={},sm={},cl=$('cList'),sl=$('smList');cl.innerHTML='';sl.innerHTML='';
-  db.inv.forEach(x=>{if(!cm[x.c])cm[x.c]={b:0,p:0};cm[x.c].b+=x.gr;cm[x.c].p+=x.pd;if(!sm[x.sm])sm[x.sm]={c:0,t:0};sm[x.sm].c++;sm[x.sm].t+=x.gr;});
-  db.rec.forEach(r=>{if(!cm[r.c])cm[r.c]={b:0,p:0};cm[r.c].p+=r.a;});
-  let cb=$('clBody');cb.innerHTML='';Object.keys(cm).forEach(c=>{cl.innerHTML+=`<option value="${c}">`;let r=cm[c].b-cm[c].p;cb.innerHTML+=`<tr><td><b>${c}</b></td><td class="tr">${cm[c].b}</td><td class="tr tgrn">${cm[c].p}</td><td class="tr tred">${r}</td><td>${r>0?`<button class="btn bp bsm" onclick="recPay('${c}')">+ Cash</button>`:'Clear'}</td></tr>`;});
-  let smb=$('slBody');smb.innerHTML='';Object.keys(sm).forEach(s=>{sl.innerHTML+=`<option value="${s}">`;smb.innerHTML+=`<tr><td><b>${s}</b></td><td class="tr">${sm[s].c}</td><td class="tr tgrn">Rs ${sm[s].t.toLocaleString()}</td></tr>`;});
-  let eb=$('eTbl').querySelector('tbody');eb.innerHTML='';db.exp.forEach(e=>eb.innerHTML+=`<tr><td>${e.dt}</td><td>${e.n}</td><td class="tr">${e.a}</td></tr>`);
+$('dTitle').innerText=db.set.t;$('dSub').innerText=db.set.s;
+let ts=db.inv.reduce((a,b)=>a+b.gr,0),gp=db.inv.reduce((a,b)=>a+b.pr,0),te=db.exp.reduce((a,b)=>a+b.a,0),svl=db.stk.reduce((a,b)=>a+(b.q*b.b),0),tc=db.inv.reduce((a,b)=>a+b.pd,0)+db.rec.reduce((a,b)=>a+b.a,0);
+$('mProf').innerText='Rs '+(gp-te).toLocaleString();$('mMarg').innerText='Rs '+gp.toLocaleString();$('mExp').innerText='Rs '+te.toLocaleString();$('mSale').innerText='Rs '+ts.toLocaleString();$('mCnt').innerText=db.inv.length+' Invoices';$('mSval').innerText='Rs '+svl.toLocaleString();$('mSit').innerText=db.stk.length+' Products';$('mUdh').innerText='Rs '+Math.max(0,ts-tc).toLocaleString();$('mCash').innerText='Rs '+tc.toLocaleString();
+let ps=$('iProd'),sb=$('stBody');ps.innerHTML='<option value="">-- Choose Item --</option>';sb.innerHTML='';
+db.stk.forEach((s,i)=>{ps.innerHTML+=`<option value="${s.id}">${s.n} (Stk:${s.q}|Rs ${s.s})</option>`;sb.innerHTML+=`<tr><td><b>${s.n}</b></td><td>${s.c||'-'}</td><td>${s.q}</td><td>${s.b}</td><td>${s.s}</td><td class="tr"><button class="btn bd bsm" onclick="editStk(${i})">Edit</button> <button class="btn br bsm" onclick="delStk(${i})">Del</button></td></tr>`;});
+let ib=$('ihBody');ib.innerHTML='';db.inv.forEach((x,i)=>ib.innerHTML+=`<tr><td>${x.no}</td><td>${x.c}</td><td>${x.sm}</td><td class="tr">${x.gr}</td><td class="tr tred">${x.bl}</td><td><button class="btn bp bsm" onclick="viewInv(${i})">Bill</button> <button class="btn bd bsm" onclick="editInv(${i})">Edit</button> <button class="btn br bsm" onclick="delInv(${i})">Del</button></td></tr>`);
+let cm={},sm={},cl=$('cList'),sl=$('smList');cl.innerHTML='';sl.innerHTML='';
+db.inv.forEach(x=>{if(!cm[x.c])cm[x.c]={b:0,p:0};cm[x.c].b+=x.gr;cm[x.c].p+=x.pd;if(!sm[x.sm])sm[x.sm]={c:0,t:0};sm[x.sm].c++;sm[x.sm].t+=x.gr;});
+db.rec.forEach(r=>{if(!cm[r.c])cm[r.c]={b:0,p:0};cm[r.c].p+=r.a;});
+let cb=$('clBody');cb.innerHTML='';Object.keys(cm).forEach(c=>{cl.innerHTML+=`<option value="${c}">`;let r=cm[c].b-cm[c].p;cb.innerHTML+=`<tr><td><b>${c}</b></td><td class="tr">${cm[c].b}</td><td class="tr tgrn">${cm[c].p}</td><td class="tr tred">${r}</td><td>${r>0?`<button class="btn bp bsm" onclick="recPay('${c}')">+ Cash</button>`:'Clear'}</td></tr>`;});
+let smb=$('slBody');smb.innerHTML='';Object.keys(sm).forEach(s=>{sl.innerHTML+=`<option value="${s}">`;smb.innerHTML+=`<tr><td><b>${s}</b></td><td class="tr">${sm[s].c}</td><td class="tr tgrn">Rs ${sm[s].t.toLocaleString()}</td></tr>`;});
+let eb=$('eTbl').querySelector('tbody');eb.innerHTML='';db.exp.forEach((e,i)=>eb.innerHTML+=`<tr><td>${e.dt}</td><td>${e.n}</td><td class="tr">${e.a} <button class="btn br bsm" onclick="delExp(${i})">Del</button></td></tr>`);
 }
-rnd();
-window.addEventListener("online", syncCloud);
-setInterval(syncCloud, 60000);
+rnd();window.addEventListener("online",sync);setInterval(sync,60000);
 </script>
 </body>
 </html>
-
