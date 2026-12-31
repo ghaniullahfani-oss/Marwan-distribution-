@@ -88,11 +88,14 @@ td{padding:7px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
     <div class="crd"><div class="ct">Add Stock</div>
       <div style="margin-bottom:6px"><label>Company</label><input type="text" id="stComp" placeholder="Company Name"></div>
       <div style="margin-bottom:6px"><label>Product Name</label><input type="text" id="stName" placeholder="Product Name"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px">
-        <div><label>Buy Rate</label><input type="number" id="stBuy" placeholder="0"></div>
+            <div class="g4">
+        <div><label>List Rate</label><input type="number" id="stList" placeholder="0" oninput="calcStk()"></div>
+        <div><label>Disc %</label><input type="number" id="stDisc" value="0" oninput="calcStk()"></div>
+        <div><label>Net Buy</label><input type="number" id="stBuy" class="ro" readonly></div>
         <div><label>Sale Rate</label><input type="number" id="stSell" placeholder="0"></div>
-        <div><label>Qty</label><input type="number" id="stQty" placeholder="0"></div>
       </div>
+      <div style="margin-bottom:8px"><label>Quantity</label><input type="number" id="stQty" placeholder="0"></div>
+      
       <button class="btn bp" onclick="addStk()">+ Save Stock</button>
     </div>
     <div class="crd"><div class="ct">Godown Stock (Edit / Delete)</div><div class="tw"><table><thead><tr><th>Product</th><th>Company</th><th>Qty</th><th>Buy</th><th>Sell</th><th class="tr">Actions</th></tr></thead><tbody id="stBody"></tbody></table></div></div>
