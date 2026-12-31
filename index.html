@@ -167,74 +167,174 @@ let eb=$('eTbl').querySelector('tbody');eb.innerHTML='';db.exp.forEach((e,i)=>eb
 }
 rnd();window.addEventListener("online",sync);setInterval(sync,60000);
 </script>
-  <script src="https://cloudflare.com"></script>
-<script>
+  <script>
 setInterval(function() {
   const btns = Array.from(document.querySelectorAll('button'));
-  const printBtn = btns.find(b => b.innerText.includes('Print / PDF'));
-  
+  const printBtn = btns.find(b => b.innerText && b.innerText.includes('Print'));
+
   if (printBtn && !document.getElementById('wa-img-box')) {
     const btnRow = printBtn.parentElement;
+    const billCard = btnRow.parentElement;
+
+    if (billCard && !billCard.dataset.styled) {
+      billCard.dataset.styled = 'true';
+      billCard.style.border = '2px solid #065f46';
+      billCard.style.borderRadius = '12px';
+      billCard.style.background = '#ffffff';
+      
+      const tbl = billCard.querySelector('table');
+      if (tbl) {
+        tbl.style.borderCollapse = 'collapse';
+        tbl.style.marginTop = '10px';
+        tbl.querySelectorAll('th').forEach(th => {
+          th.style.backgroundColor = '#065f46';
+          th.style.color = '#ffffff';
+          th.style.padding = '8px 6px';
+        });
+        tbl.querySelectorAll('td').forEach(td => {
+          td.style.padding = '7px 6px';
+          td.style.borderBottom = '1px solid #cbd5e1';
+        });
+      }
+
+      const footerDiv = document.createElement('div');
+      footerDiv.style.cssText = 'margin-top:15px;padding-top:10px;border-top:1px dashed #94a3b8;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:#334155;';
+      footerDiv.innerHTML = '<div><strong>Thank you for your business!</strong><br><span style="font-size:11px;color:#64748b;">Computer generated invoice</span></div><div style="text-align:center;"><div style="width:100px;border-bottom:1px solid #334155;margin-bottom:3px;height:18px;"></div><span>Authorized Sign</span></div>';
+      btnRow.parentElement.insertBefore(footerDiv, btnRow);
+    }
+
     const newBox = document.createElement('div');
     newBox.id = 'wa-img-box';
-    newBox.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;';
-    
+    newBox.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;';
     newBox.innerHTML = `
-      <button type="button" onclick="handleBillImage('whatsapp')" style="background:#25D366; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:bold; font-size:14px;">WhatsApp Image</button>
-      <button type="button" onclick="handleBillImage('gallery')" style="background:#2563eb; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:bold; font-size:14px;">Save Gallery</button>
+      <button type="button" onclick="makeProBill('whatsapp')" style="padding:12px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:14px;">WhatsApp Image</button>
+      <button type="button" onclick="makeProBill('gallery')" style="padding:12px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:14px;">Save Gallery</button>
     `;
     btnRow.parentElement.appendChild(newBox);
   }
 }, 500);
 
-function handleBillImage(mode) {
+function makeProBill(mode) {
   const box = document.getElementById('wa-img-box');
-  const oldRow = box.previousElementSibling;
-  const billCard = box.parentElement;
+  const billCard = box ? box.parentElement : null;
+  if (!billCard) return;
+
+  const lines = billCard.innerText.split('\n').map(l => l.trim()).filter(l => l && !['Print / PDF','Close','WhatsApp Image','Save Gallery','Authorized Sign','Computer generated invoice','Thank you for your business!'].includes(l));
   
-  box.style.display = 'none';
-  if (oldRow) oldRow.style.display = 'none';
-  
-  html2canvas(billCard, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
-    box.style.display = 'grid';
-    if (oldRow) oldRow.style.display = '';
-    
-        canvas.toBlob(async function(blob) {
-      const fileName = 'Adiyan-Invoice-' + Date.now() + '.png';
-      const file = new File([blob], fileName, { type: 'image/png' });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: 'Sale Invoice',
-            text: 'Adiyan Distribution Management System'
-          });
-          return;
-        } catch (err) {}
-      }
-
-      const reader = new FileReader();
-      reader.onloadend = function() {
-        const base64data = reader.result;
-        const link = document.createElement('a');
-        link.href = base64data;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        let box = document.createElement('div');
-        box.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;';
-        box.innerHTML = '<p style="color:#fff;font-family:sans-serif;margin-bottom:10px;text-align:center;">تصویر پر انگلی دبا کر رکھیں اور Save Image کریں</p><img src="' + base64data + '" style="max-width:100%;max-height:75vh;border-radius:8px;background:#fff;"/><button onclick="this.parentElement.remove()" style="margin-top:15px;padding:10px 25px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-size:16px;">Close (بند کریں)</button>';
-        document.body.appendChild(box);
-      };
-      reader.readAsDataURL(blob);
-    }, 'image/png');
+  const rows = [];
+  billCard.querySelectorAll('table tr').forEach(tr => {
+    const cols = Array.from(tr.querySelectorAll('th, td')).map(c => c.innerText.trim());
+    if (cols.length >= 4) rows.push(cols);
   });
-      
+
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d');
+  const w = 800;
+  const h = 520 + (rows.length * 48);
+  c.width = w;
+  c.height = h;
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#065f46';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(12, 12, w - 24, h - 24);
+
+  ctx.fillStyle = '#065f46';
+  ctx.fillRect(12, 12, w - 24, 130);
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.fillText(lines[0] || 'Adiyan Distribution Management System', w / 2, 62);
+  ctx.font = '18px sans-serif';
+  ctx.fillText(lines[1] || '', w / 2, 95);
+  ctx.fillStyle = '#fef08a';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('SALE INVOICE', w / 2, 128);
+
+  ctx.fillStyle = '#1e293b';
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 19px sans-serif';
+  const infoLines = lines.slice(2, 6).filter(l => !l.includes('SALE INVOICE') && !l.startsWith('Item'));
+  let y = 180;
+  infoLines.forEach(txt => {
+    ctx.fillText(txt, 40, y);
+    y += 30;
+  });
+
+  y += 15;
+  rows.forEach((r, idx) => {
+    if (idx === 0) {
+      ctx.fillStyle = '#065f46';
+      ctx.fillRect(35, y - 28, w - 70, 40);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px sans-serif';
+    } else {
+      ctx.fillStyle = idx % 2 === 0 ? '#f8fafc' : '#ffffff';
+      ctx.fillRect(35, y - 28, w - 70, 40);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '18px sans-serif';
+    }
+    ctx.textAlign = 'left';
+    ctx.fillText(r[0].substring(0, 26), 45, y);
+    ctx.textAlign = 'center';
+    ctx.fillText(r[1], 430, y);
+    ctx.fillText(r[2], 520, y);
+    ctx.fillText(r[3], 610, y);
+    ctx.textAlign = 'right';
+    ctx.fillText(r[4] || '', w - 45, y);
+    y += 44;
+  });
+
+  y += 20;
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(35, y - 25);
+  ctx.lineTo(w - 35, y - 25);
+  ctx.stroke();
+
+  const totals = lines.filter(l => l.includes('Disc:') || l.includes('Grand Total:') || l.includes('Cash Paid:') || l.includes('Udhaar:'));
+  ctx.textAlign = 'right';
+  totals.forEach(t => {
+    ctx.fillStyle = t.includes('Grand Total') ? '#065f46' : (t.includes('Udhaar') ? '#dc2626' : '#1e293b');
+    ctx.font = (t.includes('Grand Total') || t.includes('Udhaar')) ? 'bold 24px sans-serif' : '20px sans-serif';
+    ctx.fillText(t, w - 45, y);
+    y += 34;
+  });
+
+  y = h - 55;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#475569';
+  ctx.font = 'bold 17px sans-serif';
+  ctx.fillText('Thank you for your business!', 40, y);
+  ctx.textAlign = 'right';
+  ctx.fillText('Authorized Signature: ______________', w - 40, y);
+
+  const dataUrl = c.toDataURL('image/png');
+  c.toBlob(async function(blob) {
+    const fileName = 'Adiyan-Bill-' + Date.now() + '.png';
+    const file = new File([blob], fileName, { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: 'Sale Invoice' });
+        return;
+      } catch (e) {}
+    }
+
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;';
+    modal.innerHTML = '<p style="color:#fff;font-family:sans-serif;margin-bottom:10px;text-align:center;">تصویر پر انگلی دبا کر رکھیں (Long Press) اور Save Image کریں</p><img src="' + dataUrl + '" style="max-width:100%;max-height:75vh;border-radius:8px;"/><button onclick="this.parentElement.remove()" style="margin-top:15px;padding:10px 30px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-size:16px;font-weight:bold;">Close (بند کریں)</button>';
+    document.body.appendChild(modal);
+  }, 'image/png');
 }
-      </script>
-  
-</body>
-</html>
+    </script>
+    
