@@ -6,6 +6,7 @@
   <title>Adiyan Distribution Management System</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#064e3b">
+   <link rel="manifest" href="manifest.json">
   <style>
     :root {
       --primary: #059669;
@@ -358,14 +359,8 @@
 
       document.getElementById('exp-list').innerHTML = db.expenses.slice(0, 5).map(e => `<div style="padding:6px 0; border-bottom:1px solid #f1f5f9;">• ${e.desc}: <b>Rs ${e.amt}</b></div>`).join('');
     }
-
-    if ('serviceWorker' in navigator) {
-      const sw = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('fetch', e => { e.respondWith(fetch(e.request).then(res => { const copy = res.clone(); caches.open('adiyan-offline-v2').then(c => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); });`;
-      navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
-    }
-
-    window.addEventListener('online', () => document.getElementById('net-status').innerText = 'Online & Synced');
-        window.addEventListener('offline', () => document.getElementById('net-status').innerText = 'Offline Mode');
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+        
 
     renderAll();
   </script>
